@@ -2,51 +2,67 @@ package org.lessons.org.lessons.lesson24.homeworks
 
 /*
 1. Создай функцию, которая:
-1. принимает булево значение
-2. принимает функцию, принимающую строку и ничего не возвращающую
-3. возвращает целое число
+принимает булево значение
+принимает функцию, принимающую строку и ничего не возвращающую
+возвращает целое число
  */
-fun ex1(arg: Boolean, fnc: (String) -> Unit): Int {
-    return 0
+
+fun highOrderFun01(arg: Boolean, simpleFun01: (String) -> Unit): Int {
+    return 1
 }
 
 /*
 2. Создай функцию расширения целого числа, которая:
-1. принимает функцию расширения целого числа, принимающую строку и возвращающую список строк
-2. возвращает список строк
+принимает функцию расширения целого числа, принимающую строку и возвращающую список строк
+возвращает список строк
  */
-fun Int.ex2(fnc: Int.(String) -> List<String>): List<String> {
-    return fnc("")
+fun Int.simpleFun02(arg:String): List<String> {
+    return listOf(arg)
+}
+fun Int.highOrderFun02(simpleFun02: Int.(String) -> List<String>): List<String> {
+    val list01 = this.simpleFun02("some string 01")
+    val list02 = listOf("some string 02")
+    return ((list01 + list02).distinct())
 }
 
 /*
 3. Создай функцию с двумя дженериками расширяющую первый дженерик, которая:
-1. принимает функцию расширяющую первый дженерик, ничего не принимает и возвращает второй дженерик
-2. возвращает второй дженерик
+принимает функцию расширяющую первый дженерик, ничего не принимает и возвращает второй дженерик
+возвращает второй дженерик
  */
-fun <T, R> T.ex3(fnc: T.() -> R): R {
-    return fnc()
+fun <F, S> F.highOrderFun03(simpleFun03: F.() -> S): S {
+    return simpleFun03()
 }
+
 
 /*
 4. Создай функцию, которая:
 1. принимает строку
 2. возвращает функцию, которая ничего не принимает и возвращает строку
  */
-fun ex4(arg: String): () -> String {
-    val fnc: () -> String = { arg }
-    return fnc
+
+fun simpleFun04(): String {
+    return "Simple Fun 04"
 }
+fun highOrderFun04(arg: String): () -> String {
+    return ::simpleFun04
+}
+
+//fun ex4(arg: String): () -> String {
+//    val fnc: () -> String = { arg }
+//    return fnc
+//}
 
 /*
 5. Создай функцию расширяющую дженерик, которая:
 1. ничего не принимает
 2. возвращает функцию, принимающую строку и возвращающую дженерик
  */
-fun <U> U.ex5(): (String) -> U {
-    val fnc: (String) -> U = { this }
-    return fnc
+fun <G> G.highOrderFun05(): (String) -> G {
+    val fn: (String) -> G = {this}
+    return fn
 }
+
 
 /*
 Задание 6.
@@ -107,45 +123,46 @@ fun String.colorizeWords(fnc: (String) -> String) {
 }
 
 fun main() {
-    val colors = listOf(Colors.RED, Colors.BLUE, Colors.GREEN, Colors.PURPLE, Colors.YELLOW, Colors.CYAN)
-
-    val text = "Напиши функцию colorizeWords которая печатает слова из длинного предложения разбитого по пробелу разным цветом. Правило подбора цвета для каждого слова нужно передавать в виде функции, которая принимает слово и возвращает это же слово но уже \"в цвете\" через функцию colorize."
-
-    val ex1 = { word: String ->
-        when {
-            word[0].uppercase()[0] == word[0] -> Colors.YELLOW
-            word.length < 3 -> Colors.BLUE
-            word.length > 6 -> Colors.GREEN
-            word.length % 2 == 0 -> Colors.RED
-            else -> Colors.PURPLE
-        }
-    }
-
-    var counter = 0
-
-    val ex2 = { _: String ->
-        if (counter >= colors.size) counter = 0
-        colors[counter++]
-    }
-
-    var counterFunction = { counter++ }
-
-    val ex3 = { _: String ->
-        if (counter == colors.size - 1) {
-            counterFunction = { counter-- }
-        }
-        if (counter < 0) {
-            counter++
-            counterFunction = { counter++ }
-        }
-        colors[counterFunction()]
-    }
-
-    text.colorizeWords(ex1)
-
-    text.colorizeWords(ex2)
-
-    counter = 0
-
-    text.colorizeWords(ex3)
+    println(2.highOrderFun02 { 1.simpleFun02("some string" )})
+//    val colors = listOf(Colors.RED, Colors.BLUE, Colors.GREEN, Colors.PURPLE, Colors.YELLOW, Colors.CYAN)
+//
+//    val text = "Напиши функцию colorizeWords которая печатает слова из длинного предложения разбитого по пробелу разным цветом. Правило подбора цвета для каждого слова нужно передавать в виде функции, которая принимает слово и возвращает это же слово но уже \"в цвете\" через функцию colorize."
+//
+//    val ex1 = { word: String ->
+//        when {
+//            word[0].uppercase()[0] == word[0] -> Colors.YELLOW
+//            word.length < 3 -> Colors.BLUE
+//            word.length > 6 -> Colors.GREEN
+//            word.length % 2 == 0 -> Colors.RED
+//            else -> Colors.PURPLE
+//        }
+//    }
+//
+//    var counter = 0
+//
+//    val ex2 = { _: String ->
+//        if (counter >= colors.size) counter = 0
+//        colors[counter++]
+//    }
+//
+//    var counterFunction = { counter++ }
+//
+//    val ex3 = { _: String ->
+//        if (counter == colors.size - 1) {
+//            counterFunction = { counter-- }
+//        }
+//        if (counter < 0) {
+//            counter++
+//            counterFunction = { counter++ }
+//        }
+//        colors[counterFunction()]
+//    }
+//
+//    text.colorizeWords(ex1)
+//
+//    text.colorizeWords(ex2)
+//
+//    counter = 0
+//
+//    text.colorizeWords(ex3)
 }
