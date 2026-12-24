@@ -75,7 +75,6 @@ fun readPrint04(fileName: String) {
 
     } else {
         println("Файл не найден")
-        return
     }
 
 }
